@@ -17,7 +17,13 @@ markdown: kramdown
 plugins:
   - jekyll-sitemap
   - jekyll-feed
+collections:
+  new_pages:
+    output: true
+    permalink: /:name/
 defaults:
+  - scope: { path: "", type: "new_pages" }
+    values: { layout: "page" }
   - scope: { path: "", type: "posts" }
     values: { layout: "post" }
   - scope: { path: "", type: "pages" }

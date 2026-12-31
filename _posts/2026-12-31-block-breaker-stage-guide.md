@@ -1,12 +1,16 @@
 ---
 title: "Block Breaker Stage Guide: All 10 Layouts"
 description: "Maps of all 10 Block Breaker stages with brick counts, ball speed, and where to aim first on each one."
+image: "/assets/img/guide/cover-stage-guide.jpg"
+image_alt: "Block Breaker Stage 8 with explosive, two-hit and steel bricks"
 date: 2026-12-31 10:00:00 +0500
 ---
 
 Block Breaker has 10 stage layouts. From Stage 11 they repeat with the ball at top speed. This guide shows each layout and where to aim first.
 
 In the maps, **gray bricks with a light frame** need two hits, bricks marked **E** explode, and **dark bricks with dots** are steel. Steel cannot be broken, and you do not need to break it to finish the stage.
+
+<figure class="shot"><img src="/assets/img/guide/block-breaker-brick-types.webp" alt="The five brick states in Block Breaker: standard, two-hit, cracked two-hit, explosive and steel" width="1600" height="500" loading="lazy"><figcaption>Every brick you will meet. Steel never breaks, and you do not need to clear it.</figcaption></figure>
 
 ## Quick comparison
 

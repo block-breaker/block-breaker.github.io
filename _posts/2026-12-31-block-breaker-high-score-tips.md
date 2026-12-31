@@ -1,6 +1,8 @@
 ---
 title: "How to Get a High Score in Block Breaker"
 description: "The 8x streak multiplier matters more than clearing bricks fast. See the scoring math and four habits that raise your score."
+image: "/assets/img/guide/cover-high-score.jpg"
+image_alt: "Block Breaker ball above the bricks earning 80 points at an 8x streak"
 date: 2026-12-31 12:00:00 +0500
 ---
 
@@ -31,6 +33,8 @@ Bricks near the wall are your way in. Hit the ball with the outer part of the pa
 
 Once the column is open, the ball can get above the bricks. It then bounces between the ceiling and the top row and breaks bricks without coming back to you.
 
+<figure class="shot"><img src="/assets/img/guide/block-breaker-side-column-strategy.webp" alt="Ball going up an open side column and bouncing above the bricks in Block Breaker" width="1600" height="1000" loading="lazy"><figcaption>Once the side column is open, the ball can stay above the bricks.</figcaption></figure>
+
 ## 2. Aim with the paddle
 
 The ball's direction depends on where it lands on the paddle:
@@ -39,11 +43,15 @@ The ball's direction depends on where it lands on the paddle:
 - **Halfway to the edge:** about 30 degrees
 - **The very edge:** 60 degrees, the sharpest angle
 
-Move so the ball lands where you need it. Don't just try to get under it.
+<figure class="shot"><img src="/assets/img/guide/block-breaker-paddle-angles.webp" alt="Block Breaker paddle angles: 0 degrees from the center, 30 degrees halfway and 60 degrees from the edge" width="1600" height="840" loading="lazy"><figcaption>The nearer the ball lands to the edge, the sharper it bounces.</figcaption></figure>
+
+Move so the ball lands where you need it. Don't just try to get under it. Our [paddle guide](/blog/block-breaker-paddle-guide/) has more on this.
 
 ## 3. Save explosive bricks for a streak
 
 An explosive brick destroys the bricks around it, and each one counts toward your streak. If you hit it when your multiplier is already high, every brick in the blast is worth more.
+
+<figure class="shot"><img src="/assets/img/guide/block-breaker-explosive-brick.webp" alt="Block Breaker bricks before and after an explosive brick destroys the bricks around it" width="1600" height="580" loading="lazy"><figcaption>One hit on the E brick clears the bricks touching it.</figcaption></figure>
 
 ## 4. Protect your last ball
 

@@ -1,6 +1,8 @@
 ---
 title: "Block Breaker Power-Ups: What Each One Does"
 description: "All 5 Block Breaker power-ups explained: how long they last, how often they drop, and which one to catch first."
+image: "/assets/img/guide/cover-power-ups.jpg"
+image_alt: "All five power-up capsules falling in Block Breaker"
 date: 2026-12-31 11:00:00 +0500
 ---
 
@@ -16,7 +18,33 @@ When you break a brick, there is a 24% chance that a power-up capsule falls. Tha
 | **+** | Extra Life | Adds 1 life, up to 5 | 12% |
 | **F** | Fireball | Ball passes through breakable bricks for 6 seconds | 12% |
 
+<figure class="shot"><img src="/assets/img/guide/block-breaker-power-ups.webp" alt="Block Breaker power-up capsules: M Multi-Ball, W Wide Paddle, S Slow Ball, plus Extra Life and F Fireball" width="1600" height="500" loading="lazy"><figcaption>The letter on the capsule tells you what it does.</figcaption></figure>
+
 If you already have 5 lives, the Extra Life gives you 100 points instead.
+
+## How each one looks in the game
+
+### Multi-Ball
+
+<figure class="shot"><img src="/assets/img/guide/block-breaker-multi-ball.webp" alt="Three balls in play after catching the Multi-Ball power-up in Block Breaker" width="1600" height="1000" loading="lazy"><figcaption>Multi-Ball adds two balls. You lose a life only when the last one falls.</figcaption></figure>
+
+The two new balls start from a ball that is already in play and head upward. With 5 balls in play, you get only one more, because the limit is 6.
+
+### Wide Paddle
+
+<figure class="shot"><img src="/assets/img/guide/block-breaker-wide-paddle.webp" alt="Normal blue paddle next to the wider green Wide Paddle with a timer bar in Block Breaker" width="1600" height="500" loading="lazy"><figcaption>Wide Paddle makes the paddle 1.5x wider. The bar underneath shows the time left.</figcaption></figure>
+
+The paddle turns green while the effect is active. It also changes your aim, because the edge of the paddle is now farther from the center.
+
+### Fireball
+
+<figure class="shot"><img src="/assets/img/guide/block-breaker-fireball.webp" alt="Orange Fireball passing straight through a column of bricks in Block Breaker" width="1600" height="1000" loading="lazy"><figcaption>Fireball goes straight through bricks instead of bouncing off them.</figcaption></figure>
+
+The ball turns orange. Send it up into the thickest part of the wall to break the most bricks before the 6 seconds end.
+
+### Slow Ball and Extra Life
+
+Slow Ball shows a light blue bar under the paddle for 8 seconds. Extra Life has no timer. It adds one to the Lives number above the game right away.
 
 ## Rules that are easy to miss
 

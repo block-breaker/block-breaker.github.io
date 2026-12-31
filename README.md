@@ -16,6 +16,16 @@ Its address comes from the file name: `/blog/my-article-name/`
 
 If your title contains a quote mark ("), use a single one (') instead.
 
+## Add a new page
+
+Use a page for something that stays the same, like "FAQ". Use an article for guides and news.
+
+1. **[Click here to open a new page](https://github.com/block-breaker/block-breaker.github.io/new/main?filename=_new_pages/my-page-name.md&value=---%0Atitle%3A%20%22Write%20your%20page%20title%20here%22%0Amenu_name%3A%20%22Short%20name%22%0Adescription%3A%20%22One%20or%20two%20sentences%20about%20the%20page.%22%0Ashow_in_menu%3A%20true%0A---%0A%0AWrite%20your%20first%20paragraph%20here.%0A%0A%23%23%20First%20heading%0A%0AWrite%20your%20text%20here.%20Leave%20one%20empty%20line%20between%20paragraphs.%0A%0A-%20First%20point%0A-%20Second%20point%0A)**.
+2. Change the file name. Example: `faq.md` becomes `/faq/`. Use small letters and dashes, no spaces.
+3. Change the title, the short menu name and the description. Keep the quote marks.
+4. `show_in_menu: true` puts the page in the top menu. Write `false` to show it only at the bottom of the site.
+5. Write your text below the second `---` line and click **Commit changes**.
+
 ## Add a picture
 
 1. Open the `assets/images` folder and click **Add file > Upload files**.

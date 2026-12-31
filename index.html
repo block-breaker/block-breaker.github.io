@@ -56,12 +56,22 @@ game: true
 
       <p class="jump-bar">
         <strong>Jump to:</strong>
+        <a href="#what-is-block-breaker">What Is Block Breaker?</a> &middot;
         <a href="#how-to-play">How to Play</a> &middot;
         <a href="#controls">Controls</a> &middot;
         <a href="#power-ups">Power-Ups</a> &middot;
         <a href="#high-score-tips">High-Score Tips</a> &middot;
         <a href="#faq">FAQ</a>
       </p>
+    </section>
+
+    <!-- Intro -->
+    <section id="what-is-block-breaker" aria-labelledby="intro-title">
+      <h2 id="intro-title">What Is Block Breaker?</h2>
+      <p>Block Breaker is a free online game where you bounce a ball off a paddle to break a wall of bricks. Clear all the breakable bricks and you move to the next stage. Miss the ball and you lose a life.</p>
+      <figure class="shot"><img src="/assets/img/guide/cover-power-ups.jpg" alt="Block Breaker game with colored bricks, a ball, five falling power-ups and a wide green paddle" width="1200" height="630" loading="lazy"><figcaption>Bricks at the top, power-ups falling, and your paddle at the bottom.</figcaption></figure>
+      <p>You control one thing: the paddle, the slider at the bottom of the board. It keeps the ball in play and also aims it. Some bricks drop power-ups that add balls, widen your paddle or slow the ball down.</p>
+      <p>The first stage has 40 simple bricks. Later stages add bricks that need two hits, bricks that explode, and steel bricks that never break. The ball also gets faster as you go.</p>
     </section>
 
     <!-- Game Snapshot -->
@@ -126,6 +136,7 @@ game: true
         <li><strong>Catch falling power-ups safely.</strong> Broken bricks occasionally drop capsules marked with letters. Move your paddle beneath them to activate Multi-Ball, Wide Paddle, Slow Ball, Extra Life, or Fireball. Do not lose your last ball to chase a capsule.</li>
         <li><strong>Clear the layout to advance.</strong> Once every breakable brick disappears (steel barriers do not need to be broken), the next stage loads automatically. If all lives run out, hit <strong>Play Again</strong> or press <strong>Space</strong> for an instant restart.</li>
       </ol>
+      <figure class="shot"><img src="/assets/img/guide/cover-paddle.jpg" alt="Block Breaker paddle below the ball and the diamond brick layout of Stage 4" width="1200" height="630" loading="lazy"><figcaption>Keep the ball above your paddle and clear every breakable brick.</figcaption></figure>
       <div class="callout">
         <strong>When you lose a life:</strong> Anytime your final active ball drops below the bottom edge, you lose one life and reset the paddle serve. While two or more balls are in play during Multi-Ball, dropping one costs nothing. You lose a life only when the last ball falls.
       </div>
@@ -195,6 +206,7 @@ game: true
         <li><strong>Outer-edge hit (up to 60 degrees):</strong> Banks the ball sharply across the playfield to open side edges, slip behind steel barriers, or hit trapped upper corners.</li>
       </ul>
 
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-paddle-angles.webp" alt="Block Breaker paddle angles: 0 degrees from the center, 30 degrees halfway and 60 degrees from the edge" width="1600" height="840" loading="lazy"><figcaption>The nearer the ball lands to the edge, the sharper it bounces.</figcaption></figure>
       <h3>Ball Speed Scaling</h3>
       <p>
         Within each stage, ball speed increases by <strong>4%</strong> of its base speed for every 10 bricks broken, and jumps an extra <strong>6%</strong> each time you advance to the next stage. It never goes above <strong>1.6x</strong> base speed. On keyboard controls, start moving as soon as the ball bounces off the upper bricks rather than waiting for it to enter the lower third.
@@ -224,7 +236,10 @@ game: true
         <li><strong>Indestructible Barriers (Steel):</strong> Riveted gray blocks introduced from Stage 5 onward. They reflect the ball and do not need to be broken to clear the stage.</li>
       </ul>
 
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-brick-types.webp" alt="The five brick states in Block Breaker: standard, two-hit, cracked two-hit, explosive and steel" width="1600" height="500" loading="lazy"><figcaption>Every brick you will meet. Steel never breaks, and you do not need to clear it.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-explosive-brick.webp" alt="Block Breaker bricks before and after an explosive brick destroys the bricks around it" width="1600" height="580" loading="lazy"><figcaption>One hit on the E brick clears the bricks touching it.</figcaption></figure>
       <h3>Falling Power-Ups</h3>
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-power-ups.webp" alt="Block Breaker power-up capsules: M Multi-Ball, W Wide Paddle, S Slow Ball, plus Extra Life and F Fireball" width="1600" height="500" loading="lazy"><figcaption>The letter on the capsule tells you what it does.</figcaption></figure>
       <p>For drop chances and which one to catch first, see our <a href="{{ '/blog/block-breaker-power-ups/' | relative_url }}">power-ups guide</a>.</p>
       <div class="table-wrap">
         <table>
@@ -264,6 +279,9 @@ game: true
           </tbody>
         </table>
       </div>
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-wide-paddle.webp" alt="Normal blue paddle next to the wider green Wide Paddle with a timer bar in Block Breaker" width="1600" height="500" loading="lazy"><figcaption>Wide Paddle makes the paddle 1.5x wider. The bar underneath shows the time left.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-multi-ball.webp" alt="Three balls in play after catching the Multi-Ball power-up in Block Breaker" width="1600" height="1000" loading="lazy"><figcaption>Multi-Ball adds two balls. You lose a life only when the last one falls.</figcaption></figure>
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-fireball.webp" alt="Orange Fireball passing straight through a column of bricks in Block Breaker" width="1600" height="1000" loading="lazy"><figcaption>Fireball goes straight through bricks instead of bouncing off them.</figcaption></figure>
     </section>
 
     <!-- High-Score Tips -->
@@ -279,6 +297,7 @@ game: true
         <li><strong>Move early with arrow or A/D keys.</strong> A mouse crosses the board almost instantly; moving from edge to edge with the keys takes a little over one second. Start moving toward the landing line the moment the ball reflects off the upper rows.</li>
         <li><strong>Use gentle angles for the last bricks.</strong> Once two or three isolated bricks remain near the corners, hit the ball nearer the middle of the paddle. It is easier to follow and you waste fewer shots.</li>
       </ol>
+      <figure class="shot"><img src="/assets/img/guide/block-breaker-side-column-strategy.webp" alt="Ball going up an open side column and bouncing above the bricks in Block Breaker" width="1600" height="1000" loading="lazy"><figcaption>Once the side column is open, the ball can stay above the bricks.</figcaption></figure>
     </section>
 
     <!-- Comparison -->
