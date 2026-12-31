@@ -29,7 +29,7 @@
     "playMode": "SinglePlayer",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Any (Web Browser)",
-    "browserRequirements": "Requires JavaScript and HTML5 Canvas",
+    "browserRequirements": "Requires JavaScript and HTML5",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -182,17 +182,10 @@
       margin-bottom: 0.75rem;
     }
 
-    .game-hud {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
+    .game-label {
       font-size: 0.92rem;
-      font-variant-numeric: tabular-nums;
+      font-weight: 600;
       color: #cbd5e1;
-    }
-
-    .game-hud strong {
-      color: #ffffff;
     }
 
     .game-controls {
@@ -208,13 +201,18 @@
       color: #f8fafc;
       font-weight: 600;
       font-size: 0.88rem;
-      padding: 0.45rem 0.9rem;
+      line-height: 1.2;
+      padding: 0.5rem 0.9rem;
       border-radius: 6px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
 
     .btn:hover {
       background: #334155;
+      color: #ffffff;
     }
 
     .btn-primary {
@@ -227,34 +225,39 @@
       background: var(--accent-dark);
     }
 
-    .canvas-wrap {
+    .frame-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      max-height: 520px;
+      height: clamp(460px, 72vh, 680px);
       background: #020617;
       border: 1px solid #1e293b;
       border-radius: 8px;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    #gameCanvas {
+    .frame-wrap:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      border-radius: 0;
+    }
+
+    #gameFrame {
       width: 100%;
       height: 100%;
+      border: 0;
       display: block;
-      touch-action: none;
+      background: #020617;
     }
 
-    .canvas-overlay-note {
-      position: absolute;
-      text-align: center;
-      padding: 1rem;
-      color: #cbd5e1;
-      pointer-events: none;
-      font-size: 0.95rem;
+    .frame-note {
+      margin: 0.65rem 0 0;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .frame-note a {
+      color: #93c5fd;
     }
 
     .jump-bar {
@@ -433,6 +436,11 @@
         padding: 1.2rem 1.1rem;
       }
 
+      .frame-wrap {
+        height: 75vh;
+        min-height: 480px;
+      }
+
       th, td {
         padding: 0.55rem 0.65rem;
         font-size: 0.9rem;
@@ -466,33 +474,34 @@
     <section id="play" class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Block Breaker – Play Free Online in Your Browser</h1>
       <p class="lead">
-        Bounce the ball, shatter every brick on the board, and chase a streak multiplier—no downloads, no account, and no waiting. Click or tap the playfield below to start immediately on desktop, tablet, or phone.
+        Bounce the ball, shatter every brick on the board, and chase a high score—no downloads, no account, and no waiting. Hit <strong>Play</strong> inside the game frame below on desktop, tablet, or phone (best played in portrait orientation on mobile).
       </p>
 
       <div class="game-stage" aria-label="Block Breaker game area">
         <div class="game-toolbar">
-          <div class="game-hud" aria-live="polite">
-            <span>Score: <strong id="score">0</strong></span>
-            <span>Best: <strong id="best-score">0</strong></span>
-            <span>Stage: <strong id="stage">1</strong></span>
-            <span>Lives: <strong id="lives">3</strong></span>
-          </div>
+          <span class="game-label">Block Breaker (Live Browser Edition)</span>
           <div class="game-controls">
-            <button type="button" class="btn btn-primary" id="btn-play">Play</button>
-            <button type="button" class="btn" id="btn-pause" aria-label="Pause or resume game">Pause</button>
-            <button type="button" class="btn" id="btn-restart" aria-label="Restart game">Restart</button>
-            <button type="button" class="btn" id="btn-mute" aria-label="Mute or unmute sound">Mute</button>
+            <button type="button" class="btn btn-primary" id="btn-fullscreen">Fullscreen</button>
+            <button type="button" class="btn" id="btn-reload">Reload Game</button>
+            <a class="btn" href="https://block-breaker-dn7.pages.dev/game" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
           </div>
         </div>
 
-        <div class="canvas-wrap" id="game-container">
-          <canvas id="gameCanvas" width="800" height="500" aria-label="Block Breaker HTML5 game canvas">
-            Your browser does not support HTML5 Canvas. Please update your browser to play Block Breaker.
-          </canvas>
-          <div class="canvas-overlay-note" id="game-overlay">
-            Attach your Block Breaker game script to <code>#gameCanvas</code> to launch gameplay here.
-          </div>
+        <div class="frame-wrap" id="game-container">
+          <iframe
+            id="gameFrame"
+            src="https://block-breaker-dn7.pages.dev/game"
+            title="Block Breaker browser game"
+            loading="eager"
+            allow="fullscreen; autoplay"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
+
+        <p class="frame-note">
+          If the game frame stays blank or fails to connect in your browser, use <a href="https://block-breaker-dn7.pages.dev/game" target="_blank" rel="noopener noreferrer">Open in New Tab</a> to launch it directly.
+        </p>
       </div>
 
       <p class="jump-bar">
@@ -535,19 +544,19 @@
             </tr>
             <tr>
               <th scope="row">Mobile Controls</th>
-              <td>Slide left or right on the game board or in the space directly beneath the paddle</td>
+              <td>Slide left or right on the game board (portrait mode recommended)</td>
             </tr>
             <tr>
               <th scope="row">Players</th>
               <td>Single-player (pass-and-play score challenges work on one device)</td>
             </tr>
             <tr>
-              <th scope="row">Core Loop</th>
-              <td>3 starting lives, escalating ball speed, falling power-ups, stage clearing</td>
+              <th scope="row">Score Display</th>
+              <td>Tracks current Score and personal High score inside the game window</td>
             </tr>
             <tr>
               <th scope="row">Progress & High Score</th>
-              <td>Saved locally in your browser storage</td>
+              <td>Saved locally in your browser storage for the embedded game origin</td>
             </tr>
           </tbody>
         </table>
@@ -561,11 +570,11 @@
         Each stage opens with rows of colored bricks at the top of the board and a movable paddle along the bottom. Your job is to clear every breakable brick without letting the ball slip past the bottom edge.
       </p>
       <ol>
-        <li><strong>Start the round.</strong> Press the <strong>Play</strong> button, then click the board, press <strong>Space</strong>, or tap the screen to launch the ball upward.</li>
+        <li><strong>Start the round.</strong> Press <strong>Play</strong> inside the game window above, then launch the ball upward. (On a phone, rotate to portrait orientation if prompted.)</li>
         <li><strong>Return the ball with your paddle.</strong> Shift left or right to catch the rebound. Where the ball meets your paddle decides where it goes next—center hits climb straight back up, while edge hits bank sharply across the board.</li>
-        <li><strong>Break through reinforced bricks.</strong> Standard bricks shatter on the first contact. Framed or gray multi-hit bricks take two or more hits before disappearing, so plan angled follow-up shots instead of firing randomly.</li>
+        <li><strong>Break through reinforced bricks.</strong> Standard bricks shatter on the first contact. Multi-hit bricks take two or more hits before disappearing, so plan angled follow-up shots instead of firing randomly.</li>
         <li><strong>Catch falling power-ups safely.</strong> Broken bricks occasionally drop bonus capsules. Move your paddle under them to trigger boosts like extra balls or wider paddle reach—just never sacrifice your last live ball to chase a bonus.</li>
-        <li><strong>Clear the layout to advance.</strong> Once the last breakable brick drops, the next stage loads automatically with a tighter pattern and a slightly faster pace. If you lose all lives, hit <strong>Play Again</strong> for an instant restart.</li>
+        <li><strong>Clear the layout to advance.</strong> Once the last breakable brick drops, the next stage loads automatically with a tighter pattern and a slightly faster pace. When a run ends at Game Over, click <strong>Play again</strong> for an instant restart.</li>
       </ol>
       <div class="callout">
         <strong>When you lose a life:</strong> Anytime your final active ball drops below the paddle, you lose one life and relaunch from the center. While two or more balls are in play during Multi-Ball, losing one costs nothing—a life only disappears once the very last ball falls off the bottom.
@@ -610,14 +619,14 @@
             </tr>
             <tr>
               <th scope="row">Touch / Drag (Mobile)</th>
-              <td>Trace left or right beneath the paddle</td>
+              <td>Trace left or right near or beneath the paddle</td>
               <td>Portrait phone play without your thumb hiding the ball</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Tracing slightly below the board on a smartphone solves the biggest frustration of touch brick-breakers: you keep full sight of incoming low-angle balls and falling power-up drops at the bottom edge.
+        Click inside the game window once before using keyboard keys so the frame has focus. On a smartphone, play in portrait mode and slide slightly below the paddle whenever possible so your thumb never blocks low incoming balls.
       </p>
     </section>
 
@@ -760,9 +769,9 @@
               <td>A streamlined, colorful browser revival tied to Google's Search Easter egg tradition—minimal rules, quick rounds, instant mouse or keyboard play.</td>
             </tr>
             <tr>
-              <th scope="row">This Browser Block Breaker</th>
-              <td>Independent web arcade page</td>
-              <td>Runs directly inside your desktop or mobile browser with no login or app download, full touch support beneath the paddle, pause controls, and local high-score tracking.</td>
+              <th scope="row">This Embedded Edition</th>
+              <td>Third-party hosted browser build</td>
+              <td>Runs directly inside your desktop or mobile browser via an embedded frame with no login or app download, quick fullscreen play, Score/High tracking, and instant restarts.</td>
             </tr>
           </tbody>
         </table>
@@ -778,27 +787,32 @@
 
       <article class="faq-item">
         <h3>Is Block Breaker free to play, and do I need to download anything?</h3>
-        <p>Yes. It runs directly inside your web browser at zero cost, with no APK, software installer, browser extension, or account sign-in required. Just load the page and press Play.</p>
+        <p>Yes. It runs directly inside your web browser at zero cost, with no APK, software installer, browser extension, or account sign-in required. Just load the page and press Play inside the game frame.</p>
       </article>
 
       <article class="faq-item">
-        <h3>Is this the exact same game as Google Block Breaker?</h3>
-        <p>No. Both games follow the classic brick-and-paddle ruleset popularized by <em>Breakout</em>, including angled rebounds, streak clearing, and fast browser play. This page is an independent browser edition tuned for both desktop keyboards/mice and thumb-friendly mobile play.</p>
+        <h3>Is this hosted directly by Google?</h3>
+        <p>No. This site embeds a browser-hosted edition of the game inside the page so you can play immediately alongside controls and strategy tips, independent of Google LLC.</p>
       </article>
 
       <article class="faq-item">
         <h3>Can I play Block Breaker on a phone or tablet?</h3>
-        <p>Yes. It works in mobile browsers like Chrome and Safari in portrait or landscape view. Drag your finger left or right directly below the paddle to steer smoothly without covering the action on screen.</p>
+        <p>Yes. It works in mobile browsers like Chrome and Safari. Use portrait orientation on a smartphone for the cleanest view, and slide your finger left or right to guide the paddle without blocking the ball.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Why isn't the keyboard moving the paddle?</h3>
+        <p>Click once inside the game window first so your browser sends arrow-key or A/D inputs to the embedded frame instead of scrolling the page. If it still doesn't load, use the <strong>Open in New Tab</strong> button above the frame.</p>
       </article>
 
       <article class="faq-item">
         <h3>Can I play without an internet connection?</h3>
-        <p>Once the page and game assets finish loading in your browser tab, active rounds run entirely client-side. If you refresh or close the tab while offline, you will need a connection again unless your browser has cached the page locally.</p>
+        <p>An active connection is needed to load the embedded game frame initially. Once loaded in an open browser tab, active play runs client-side unless the tab refreshes or closes while offline.</p>
       </article>
 
       <article class="faq-item">
         <h3>Does Block Breaker save my high score and progress?</h3>
-        <p>Personal best scores save automatically to your device's local browser storage so you can keep chasing your record on the next visit. Clearing your browser cookies or site data—or switching to private/incognito mode—resets that local record.</p>
+        <p>Your best score (High) saves inside local browser storage tied to the embedded game host (<code>block-breaker-dn7.pages.dev</code>). Clearing browser cookies or site data—or playing in private/incognito mode—resets that local record.</p>
       </article>
 
       <article class="faq-item">
@@ -818,12 +832,7 @@
 
       <article class="faq-item">
         <h3>What happens when I run out of lives?</h3>
-        <p>The round ends and your final score is logged against your personal best. Tap <strong>Play Again</strong> to restart from Stage 1 immediately, with no cooldown timer or forced reload.</p>
-      </article>
-
-      <article class="faq-item">
-        <h3>Why does the ball sometimes bounce almost straight sideways?</h3>
-        <p>Striking the very outer rim of the paddle triggers the steepest horizontal deflection angle. On a few flat wall-to-wall rebounds it can drift sideways slowly—just nudge it lightly off the inner face of the paddle once it returns to restore a steeper vertical angle.</p>
+        <p>The game shows the Game Over overlay along with your current Score and High score. Click <strong>Play again</strong> inside the frame to restart immediately with no cooldown timer or page reload.</p>
       </article>
     </section>
 
@@ -834,7 +843,7 @@
         Block-breaking games go back more than half a century. Atari released the original <em>Breakout</em> arcade cabinet in 1976 as a solo evolution of <em>Pong</em>—replacing the opposing player with a dense wall of colorful bricks. Within two years, compact tabletop brick-breaker machines spread quickly across coffee shops and arcades in Japan around 1978, helping lay the groundwork for the golden era of arcade games that followed (including early <em>Space Invaders</em> development).
       </p>
       <p>
-        The formula stuck around because it matches short pockets of downtime naturally: one round takes only a few minutes, restarts happen in a single tap, and you can pause on desktop mid-flight during study breaks, work pauses, or commutes without losing track of complex story menus or controls.
+        The formula stuck around because it matches short pockets of downtime naturally: one round takes only a few minutes, restarts happen in a single tap, and quick rounds fit neatly into study breaks, work pauses, or commutes without complex menus or story tutorials.
       </p>
     </section>
 
@@ -844,13 +853,13 @@
         <div id="privacy">
           <h2>Privacy</h2>
           <p>
-            This game requires no account creation or personal details to play. High scores and sound settings are stored locally inside your browser using local storage and stay on your device unless you clear site data.
+            This page requires no account creation or personal details to play. The embedded game loads from an external host (<code>block-breaker-dn7.pages.dev</code>), and high scores are stored locally by your browser under that host's site storage unless you clear site data.
           </p>
         </div>
         <div id="terms">
           <h2>Terms</h2>
           <p>
-            This single-page site is provided as-is for personal browser play. All referenced third-party game names remain the property of their respective trademark owners.
+            This single-page site is provided as-is for personal browser play. Embedded game availability depends on its external host, and all referenced third-party game names remain the property of their respective trademark owners.
           </p>
         </div>
       </div>
@@ -874,6 +883,40 @@
     </div>
   </footer>
 
-  <!-- Drop your Block Breaker game logic script right here (targeting #gameCanvas, #score, #best-score, #stage, #lives, #btn-play, #btn-pause, #btn-restart, #btn-mute, and hiding #game-overlay when active). -->
+  <script>
+    (function () {
+      const container = document.getElementById("game-container");
+      const frame = document.getElementById("gameFrame");
+      const btnFullscreen = document.getElementById("btn-fullscreen");
+      const btnReload = document.getElementById("btn-reload");
+      const gameUrl = "https://block-breaker-dn7.pages.dev/game";
+
+      if (btnFullscreen && container) {
+        btnFullscreen.addEventListener("click", function () {
+          if (!document.fullscreenElement) {
+            if (container.requestFullscreen) {
+              container.requestFullscreen().catch(function () {
+                window.open(gameUrl, "_blank", "noopener,noreferrer");
+              });
+            } else {
+              window.open(gameUrl, "_blank", "noopener,noreferrer");
+            }
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        });
+
+        document.addEventListener("fullscreenchange", function () {
+          btnFullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
+        });
+      }
+
+      if (btnReload && frame) {
+        btnReload.addEventListener("click", function () {
+          frame.src = gameUrl;
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
