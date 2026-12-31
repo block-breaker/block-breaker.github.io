@@ -1,5 +1,5 @@
 ---
-title: "Block Breaker Stage Guide: All 10 Layouts"
+title: "Stage Guide: Maps of All 10 Layouts"
 description: "Maps of all 10 Block Breaker stages with brick counts, ball speed, and where to aim first on each one."
 image: "/assets/img/guide/cover-stage-guide.jpg"
 image_alt: "Block Breaker Stage 8 with explosive, two-hit and steel bricks"
