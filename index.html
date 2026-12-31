@@ -1,515 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Block Breaker – Play Free Browser Game | Tips & Controls</title>
-  <meta name="description" content="Play Block Breaker free in your browser—no downloads or sign-in. Master paddle angles, power-ups, multi-ball tactics, mobile controls, and high scores.">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0f172a">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Block Breaker – Play Free Online in Your Browser">
-  <meta property="og:description" content="Break every brick using tight paddle angles, power-ups, and streak multipliers. Instant desktop and mobile play with no install or account required.">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Block Breaker – Play Free Browser Game">
-  <meta name="twitter:description" content="Instant browser arcade play with desktop keyboard, mouse, and thumb-friendly mobile controls—plus real angle and high-score strategy.">
-
-  <!-- Structured Data (VideoGame + WebApplication) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": ["VideoGame", "WebApplication"],
-    "name": "Block Breaker",
-    "description": "Free single-player browser brick-breaker arcade game with desktop mouse and keyboard controls, mobile touch support, power-ups, and local high-score tracking.",
-    "genre": ["Arcade", "Puzzle", "Brick Breaker"],
-    "playMode": "SinglePlayer",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Any (Web Browser)",
-    "browserRequirements": "Requires JavaScript and HTML5",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --accent: #2563eb;
-      --accent-dark: #1d4ed8;
-      --stage-bg: #0f172a;
-      --stage-ink: #f8fafc;
-      --callout-bg: #eff6ff;
-      --radius: 10px;
-      --max: 920px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink);
-      background: var(--bg);
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--accent);
-      color: #fff;
-      padding: 0.6rem 1rem;
-      z-index: 100;
-    }
-
-    .skip-link:focus {
-      left: 0;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
-    }
-
-    a:hover {
-      color: var(--accent-dark);
-    }
-
-    .container {
-      width: min(100% - 2rem, var(--max));
-      margin-inline: auto;
-    }
-
-    /* Header & Navigation */
-    .site-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      padding: 0.85rem 0;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--ink);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 1rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Hero & Game Stage */
-    .hero {
-      padding: 2.25rem 0 1.5rem;
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: clamp(1.85rem, 4vw, 2.5rem);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-    }
-
-    .lead {
-      margin: 0 0 1.5rem;
-      max-width: 68ch;
-      color: var(--muted);
-      font-size: 1.06rem;
-    }
-
-    .game-stage {
-      background: var(--stage-bg);
-      color: var(--stage-ink);
-      border-radius: var(--radius);
-      padding: 1rem;
-      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.35);
-    }
-
-    .game-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .game-label {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
-
-    .game-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
-      font-weight: 600;
-      font-size: 0.88rem;
-      line-height: 1.2;
-      padding: 0.5rem 0.9rem;
-      border-radius: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .btn:hover {
-      background: #334155;
-      color: #ffffff;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .frame-wrap {
-      position: relative;
-      width: 100%;
-      height: clamp(460px, 72vh, 680px);
-      background: #020617;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .frame-wrap:fullscreen {
-      width: 100vw;
-      height: 100vh;
-      border: 0;
-      border-radius: 0;
-    }
-
-    #gameFrame {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      background: #020617;
-    }
-
-    .frame-note {
-      margin: 0.65rem 0 0;
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-
-    .frame-note a {
-      color: #93c5fd;
-    }
-
-    .jump-bar {
-      margin: 1rem 0 0;
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    /* Main Sections */
-    main section {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.5rem 1.75rem;
-      margin: 1.25rem 0;
-    }
-
-    main section.hero {
-      background: transparent;
-      border: 0;
-      padding: 2rem 0 0.75rem;
-      margin: 0;
-    }
-
-    h2 {
-      margin: 0 0 0.85rem;
-      font-size: 1.45rem;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
-    }
-
-    h3 {
-      margin: 1.25rem 0 0.4rem;
-      font-size: 1.08rem;
-      line-height: 1.35;
-    }
-
-    p {
-      margin: 0 0 0.9rem;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    ul, ol {
-      margin: 0.5rem 0 1rem;
-      padding-left: 1.35rem;
-    }
-
-    li {
-      margin-bottom: 0.45rem;
-    }
-
-    .callout {
-      background: var(--callout-bg);
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
-      padding: 0.9rem 1.1rem;
-      margin: 1rem 0 0;
-      font-size: 0.96rem;
-    }
-
-    .note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 0.75rem;
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      margin: 0.75rem 0 0.5rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
-      text-align: left;
-    }
-
-    th, td {
-      padding: 0.7rem 0.85rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-
-    th {
-      background: #f1f5f9;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    tr:last-child td {
-      border-bottom: 0;
-    }
-
-    /* FAQ */
-    .faq-item {
-      padding: 0.95rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .faq-item:first-of-type {
-      padding-top: 0.25rem;
-    }
-
-    .faq-item:last-of-type {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .faq-item h3 {
-      margin: 0 0 0.35rem;
-      font-size: 1.04rem;
-    }
-
-    .faq-item p {
-      color: var(--muted);
-    }
-
-    /* Legal Mini-Sections */
-    .policy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .policy-grid h2 {
-      font-size: 1.15rem;
-    }
-
-    .policy-grid p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    .site-footer {
-      padding: 1.75rem 0 2.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem 1.1rem;
-      list-style: none;
-      margin: 0.75rem 0;
-      padding: 0;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      background: #f1f5f9;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
-    }
-
-    @media (max-width: 640px) {
-      main section {
-        padding: 1.2rem 1.1rem;
-      }
-
-      .frame-wrap {
-        height: 75vh;
-        min-height: 480px;
-      }
-
-      th, td {
-        padding: 0.55rem 0.65rem;
-        font-size: 0.9rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#play">Block Breaker</a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#play">Play</a></li>
-          <li><a href="#overview">Overview</a></li>
-          <li><a href="#how-to-play">How to Play</a></li>
-          <li><a href="#controls">Controls</a></li>
-          <li><a href="#power-ups">Power-Ups</a></li>
-          <li><a href="#high-score-tips">Tips</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#about">About</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
+---
+layout: default
+title: "Block Breaker"
+seo_title: "Block Breaker – Play Free Online, No Download"
+description: "Play Block Breaker free in your browser. 10 stages, 5 power-ups, and mouse, keyboard or touch controls. No download and no sign-up."
+game: true
+---
   <main id="main" class="container">
     <!-- Hero Section -->
     <section id="play" class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">Block Breaker – Play Free Online in Your Browser</h1>
       <p class="lead">
-        Bounce the ball, shatter every brick on the board, and chase a high score—no downloads, no account, and no waiting. Hit <strong>Play</strong> inside the game frame below on desktop, tablet, or phone (best played in portrait orientation on mobile).
+        Bounce the ball, break every brick across 10 stage layouts, and build a streak multiplier up to 8x. It is free, with no download and no account. Click <strong>Play</strong> or press <strong>Space</strong> to start on a computer, tablet, or phone.
       </p>
 
-      <div class="game-stage" aria-label="Block Breaker game area">
+      <div class="game-stage" id="gameStage" aria-label="Block Breaker playable game area">
         <div class="game-toolbar">
-          <span class="game-label">Block Breaker (Live Browser Edition)</span>
+          <div class="game-hud">
+            <span>Score: <strong id="hudScore">0</strong></span>
+            <span>Best: <strong id="hudBest">0</strong></span>
+            <span>Stage: <strong id="hudStage">1</strong></span>
+            <span>Lives: <strong id="hudLives">3</strong></span>
+            <span class="hud-mult">Streak: <strong id="hudMult">1x</strong></span>
+          </div>
           <div class="game-controls">
-            <button type="button" class="btn btn-primary" id="btn-fullscreen">Fullscreen</button>
-            <button type="button" class="btn" id="btn-reload">Reload Game</button>
-            <a class="btn" href="https://block-breaker-dn7.pages.dev/game" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+            <button type="button" class="btn btn-primary" id="btnPlay">Play</button>
+            <button type="button" class="btn" id="btnPause">Pause</button>
+            <button type="button" class="btn" id="btnRestart">Restart</button>
+            <button type="button" class="btn" id="btnMute">Mute</button>
+            <button type="button" class="btn" id="btnFullscreen">Fullscreen</button>
           </div>
         </div>
 
-        <div class="frame-wrap" id="game-container">
-          <iframe
-            id="gameFrame"
-            src="https://block-breaker-dn7.pages.dev/game"
-            title="Block Breaker browser game"
-            loading="eager"
-            allow="fullscreen; autoplay"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="800" height="500" aria-label="Block Breaker HTML5 Canvas game board">
+            Your browser does not support HTML5 Canvas. Please update your browser to play Block Breaker.
+          </canvas>
+
+          <div class="overlay" id="overlay">
+            <h2 class="overlay-title" id="overlayTitle">Block Breaker</h2>
+            <p class="overlay-sub" id="overlaySub">Clear every breakable brick using angled rebounds, power-ups, and streak multipliers.</p>
+            <p class="overlay-stats" id="overlayStats"></p>
+            <button type="button" class="btn btn-primary" id="overlayBtn">Play Now</button>
+          </div>
         </div>
 
-        <p class="frame-note">
-          If the game frame stays blank or fails to connect in your browser, use <a href="https://block-breaker-dn7.pages.dev/game" target="_blank" rel="noopener noreferrer">Open in New Tab</a> to launch it directly.
-        </p>
+        <div class="touch-pad" id="touchPad" aria-label="Touch steering bar for mobile play">
+          Drag left or right here to steer paddle (thumb-friendly zone)
+        </div>
+
+        <div class="stage-hint">
+          <span>Controls: Mouse · &larr;/&rarr; or A/D · Space/Enter to start or pause</span>
+          <span>Power-ups: M Multi-Ball · W Wide · S Slow · + Life · F Fireball</span>
+        </div>
       </div>
 
       <p class="jump-bar">
         <strong>Jump to:</strong>
-        <a href="#how-to-play">How to Play</a> ·
-        <a href="#controls">Controls</a> ·
-        <a href="#power-ups">Power-Ups</a> ·
-        <a href="#high-score-tips">High-Score Tips</a> ·
+        <a href="#how-to-play">How to Play</a> &middot;
+        <a href="#controls">Controls</a> &middot;
+        <a href="#power-ups">Power-Ups</a> &middot;
+        <a href="#high-score-tips">High-Score Tips</a> &middot;
         <a href="#faq">FAQ</a>
       </p>
     </section>
@@ -536,27 +86,27 @@
             </tr>
             <tr>
               <th scope="row">Access</th>
-              <td>Free to play, no download, no sign-up required</td>
+              <td>Free to play, built into this page, with no download or sign-up</td>
+            </tr>
+            <tr>
+              <th scope="row">Stages</th>
+              <td>10 handcrafted layouts (repeating from Stage 11 onward with faster ball speed)</td>
+            </tr>
+            <tr>
+              <th scope="row">Lives &amp; Balls</th>
+              <td>Start with 3 lives (max 5); Multi-Ball adds 2 balls (up to 6 at once)</td>
             </tr>
             <tr>
               <th scope="row">Desktop Controls</th>
-              <td>Mouse movement, Left/Right arrow keys, A/D keys, Spacebar to launch or pause</td>
+              <td>Mouse, arrow keys, or A/D to move. Space or Enter to start, launch, or pause</td>
             </tr>
             <tr>
               <th scope="row">Mobile Controls</th>
-              <td>Slide left or right on the game board (portrait mode recommended)</td>
+              <td>Touch/drag directly on the board or inside the steering bar below the canvas</td>
             </tr>
             <tr>
-              <th scope="row">Players</th>
-              <td>Single-player (pass-and-play score challenges work on one device)</td>
-            </tr>
-            <tr>
-              <th scope="row">Score Display</th>
-              <td>Tracks current Score and personal High score inside the game window</td>
-            </tr>
-            <tr>
-              <th scope="row">Progress & High Score</th>
-              <td>Saved locally in your browser storage for the embedded game origin</td>
+              <th scope="row">High Score Storage</th>
+              <td>Saved locally inside your browser (<code>localStorage</code>)</td>
             </tr>
           </tbody>
         </table>
@@ -570,22 +120,22 @@
         Each stage opens with rows of colored bricks at the top of the board and a movable paddle along the bottom. Your job is to clear every breakable brick without letting the ball slip past the bottom edge.
       </p>
       <ol>
-        <li><strong>Start the round.</strong> Press <strong>Play</strong> inside the game window above, then launch the ball upward. (On a phone, rotate to portrait orientation if prompted.)</li>
-        <li><strong>Return the ball with your paddle.</strong> Shift left or right to catch the rebound. Where the ball meets your paddle decides where it goes next—center hits climb straight back up, while edge hits bank sharply across the board.</li>
-        <li><strong>Break through reinforced bricks.</strong> Standard bricks shatter on the first contact. Multi-hit bricks take two or more hits before disappearing, so plan angled follow-up shots instead of firing randomly.</li>
-        <li><strong>Catch falling power-ups safely.</strong> Broken bricks occasionally drop bonus capsules. Move your paddle under them to trigger boosts like extra balls or wider paddle reach—just never sacrifice your last live ball to chase a bonus.</li>
-        <li><strong>Clear the layout to advance.</strong> Once the last breakable brick drops, the next stage loads automatically with a tighter pattern and a slightly faster pace. When a run ends at Game Over, click <strong>Play again</strong> for an instant restart.</li>
+        <li><strong>Start the round.</strong> Press <strong>Play</strong>, <strong>Play Now</strong>, or <strong>Space</strong> to launch the ball into Stage 1. After losing a life or advancing to a new stage, click the board, tap it, or press <strong>Space</strong> to release the next serve.</li>
+        <li><strong>Return the ball with your paddle.</strong> Slide left or right with your mouse, arrow keys, or A/D keys. Switching between mouse and keyboard keeps the paddle right where you left it.</li>
+        <li><strong>Break through reinforced and explosive bricks.</strong> Standard bricks shatter on one hit. Gray framed bricks take two hits (cracking on the first), and amber explosive bricks blast adjacent bricks around them in a chain reaction.</li>
+        <li><strong>Catch falling power-ups safely.</strong> Broken bricks occasionally drop capsules marked with letters. Move your paddle beneath them to activate Multi-Ball, Wide Paddle, Slow Ball, Extra Life, or Fireball. Do not lose your last ball to chase a capsule.</li>
+        <li><strong>Clear the layout to advance.</strong> Once every breakable brick disappears (steel barriers do not need to be broken), the next stage loads automatically. If all lives run out, hit <strong>Play Again</strong> or press <strong>Space</strong> for an instant restart.</li>
       </ol>
       <div class="callout">
-        <strong>When you lose a life:</strong> Anytime your final active ball drops below the paddle, you lose one life and relaunch from the center. While two or more balls are in play during Multi-Ball, losing one costs nothing—a life only disappears once the very last ball falls off the bottom.
+        <strong>When you lose a life:</strong> Anytime your final active ball drops below the bottom edge, you lose one life and reset the paddle serve. While two or more balls are in play during Multi-Ball, dropping one costs nothing. You lose a life only when the last ball falls.
       </div>
     </section>
 
     <!-- Controls -->
     <section id="controls" aria-labelledby="controls-title">
-      <h2 id="controls-title">Controls (Desktop & Mobile)</h2>
+      <h2 id="controls-title">Controls (Desktop &amp; Mobile)</h2>
       <p>
-        Smooth control matters more than raw speed once the ball accelerates. Pick whichever input keeps your hand relaxed:
+        Use the mouse, the keyboard, or both. You can switch in the middle of a round and the paddle stays where you left it.
       </p>
       <div class="table-wrap">
         <table>
@@ -599,123 +149,117 @@
           <tbody>
             <tr>
               <th scope="row">Mouse / Trackpad</th>
-              <td>Move pointer left or right</td>
+              <td>Move pointer across or near the game board</td>
               <td>Fast cross-board saves and exact edge angles</td>
             </tr>
             <tr>
-              <th scope="row">Arrow Keys (← / →)</th>
-              <td>Slide paddle horizontally</td>
+              <th scope="row">Arrow Keys (&larr; / &rarr;)</th>
+              <td>Slide paddle horizontally from current spot</td>
               <td>Steady rhythmic play and laptops without a mouse</td>
             </tr>
             <tr>
               <th scope="row">A / D Keys</th>
-              <td>Slide paddle horizontally</td>
+              <td>Slide paddle horizontally from current spot</td>
               <td>Left-handed positioning or WASD muscle memory</td>
             </tr>
             <tr>
-              <th scope="row">Spacebar</th>
-              <td>Launch ball, pause, or resume</td>
-              <td>Quick pauses between stages or interruptions</td>
+              <th scope="row">Spacebar / Enter</th>
+              <td>Start game, launch serve, pause, or resume</td>
+              <td>Hands-on keyboard play without reaching for buttons</td>
             </tr>
             <tr>
-              <th scope="row">Touch / Drag (Mobile)</th>
-              <td>Trace left or right near or beneath the paddle</td>
-              <td>Portrait phone play without your thumb hiding the ball</td>
+              <th scope="row">Touch Steering Bar (Mobile)</th>
+              <td>Drag left or right beneath the canvas</td>
+              <td>Portrait phone play without your thumb covering the paddle</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Click inside the game window once before using keyboard keys so the frame has focus. On a smartphone, play in portrait mode and slide slightly below the paddle whenever possible so your thumb never blocks low incoming balls.
+        On a smartphone, dragging inside the dashed bar right beneath the canvas keeps full sight of incoming low-angle balls and falling power-up capsules near the bottom edge.
       </p>
     </section>
 
     <!-- Mechanics -->
     <section id="mechanics" aria-labelledby="mechanics-title">
-      <h2 id="mechanics-title">Paddle Angles, Speed & Scoring Mechanics</h2>
+      <h2 id="mechanics-title">Paddle Angles, Speed &amp; Scoring Mechanics</h2>
       <p>
-        You don't need luck to survive later layouts—the board obeys consistent geometry and scoring rules.
+        The ball angle, ball speed, and scoring all follow fixed rules. Once you know them, you can plan your shots.
       </p>
 
-      <!-- Optional WebP visual placement:
-      <img src="paddle-angles.webp" alt="Block Breaker paddle rebound diagram showing 0-degree center shot, 30-degree mid-paddle return, and 60-degree edge angle" width="800" height="400" loading="lazy">
-      -->
-
       <h3>Controlling Rebound Angles</h3>
-      <p>Treat the paddle like a steering wheel rather than a flat wall:</p>
+      <p>Where the ball lands on the paddle decides where it goes next:</p>
       <ul>
-        <li><strong>Center hit (0 degrees):</strong> Sends the ball nearly straight up, ideal for drilling through a single exposed column or finishing the last brick directly overhead.</li>
-        <li><strong>Mid-paddle hit (roughly 25–35 degrees):</strong> Produces a balanced diagonal shot to clear thick middle clusters while keeping rebound timing comfortable.</li>
-        <li><strong>Outer-edge hit (up to 60 degrees):</strong> Sends the ball skimming sharply across the playfield to reach trapped corners, slip into narrow side gaps, or escape stalled vertical loops.</li>
+        <li><strong>Center hit (0 degrees):</strong> Sends the ball straight up. Use it to work through one column or hit a brick directly overhead.</li>
+        <li><strong>Mid-paddle hit (around 30 degrees):</strong> Sends the ball up at a medium angle, which is easier to follow and return.</li>
+        <li><strong>Outer-edge hit (up to 60 degrees):</strong> Banks the ball sharply across the playfield to open side edges, slip behind steel barriers, or hit trapped upper corners.</li>
       </ul>
 
       <h3>Ball Speed Scaling</h3>
       <p>
-        Brick-breakers ramp up tension quietly. As you chip away at a stage, ball speed creeps upward in small increments—and jumps slightly higher with each new stage cleared—until hitting a hard ceiling that keeps high levels frantic yet still fair to react to. On keyboard controls, anticipate the rise early rather than waiting until the ball drops into the lower third of the screen.
+        Within each stage, ball speed increases by <strong>4%</strong> of its base speed for every 10 bricks broken, and jumps an extra <strong>6%</strong> each time you advance to the next stage. It never goes above <strong>1.6x</strong> base speed. On keyboard controls, start moving as soon as the ball bounces off the upper bricks rather than waiting for it to enter the lower third.
       </p>
 
       <h3>How Streak Multipliers Work</h3>
       <p>
-        Single hits from the bottom chip out modest points. Real high scores come from <strong>consecutive breaks without returning to the paddle</strong>.
+        High scores come from <strong>consecutive breaks without touching the paddle</strong>.
       </p>
       <p>
-        Each brick shattered in one uninterrupted chain steps the multiplier up (<code>1x</code>, <code>2x</code>, <code>3x</code>, and higher depending on the active board cap). In a standard 10-point scoring system, clearing 5 bricks one at a time earns 50 points. Clearing those same 5 bricks in a single uninterrupted bounce earns <code>10 + 20 + 30 + 40 + 50 = 150 points</code>—triple the payoff from the exact same bricks. As soon as the ball returns to your paddle, the streak resets to <code>1x</code>.
+        Every brick shattered in one uninterrupted chain raises the multiplier (<code>1x</code>, <code>2x</code>, <code>3x</code>, up to <code>8x</code>). Standard bricks award <code>10</code> base points, so breaking 5 in a single bounce earns <code>10 + 20 + 30 + 40 + 50 = 150 points</code>. The same 5 bricks earn only 50 points if the ball returns to the paddle after each one. As soon as a ball hits the paddle, the streak resets to <code>1x</code>.
       </p>
     </section>
 
     <!-- Block Types & Power-Ups -->
     <section id="power-ups" aria-labelledby="power-ups-title">
-      <h2 id="power-ups-title">Block Types & Power-Ups</h2>
+      <h2 id="power-ups-title">Block Types &amp; Power-Ups</h2>
       <p>
-        Not every brick breaks the same way, and catching the right capsule at the right time changes a whole run.
+        Different brick types change how you approach each stage, and active power-up durations appear as thin colored timer bars directly below your paddle.
       </p>
 
-      <h3>Common Brick Types</h3>
+      <h3>Brick Types</h3>
       <ul>
-        <li><strong>Standard Bricks:</strong> Clear on a single hit and make up the bulk of each layout.</li>
-        <li><strong>Multi-Hit (Reinforced) Bricks:</strong> Outlined or metallic-looking blocks that crack on the first impact and break after two or more hits. Clearing these gives higher points and opens stubborn bottlenecks.</li>
-        <li><strong>Explosive Bricks (in bonus stages/modes):</strong> Detonate nearby adjacent bricks in a chain reaction—ideal targets when surrounded by tough reinforced layers.</li>
-        <li><strong>Indestructible Barriers (in advanced layouts):</strong> Reflect the ball like steel walls and cannot be cleared. You do not need to destroy them to beat the stage; use them to bank shots behind crowded rows.</li>
+        <li><strong>Standard Bricks (10 base pts):</strong> Colored blocks that break on a single hit.</li>
+        <li><strong>Multi-Hit Bricks (20 base pts):</strong> Gray framed blocks that crack after the first hit and shatter on the second.</li>
+        <li><strong>Explosive Bricks (15 base pts):</strong> Amber bricks marked with the letter <strong>E</strong>. They destroy the bricks around them, except steel.</li>
+        <li><strong>Indestructible Barriers (Steel):</strong> Riveted gray blocks introduced from Stage 5 onward. They reflect the ball and do not need to be broken to clear the stage.</li>
       </ul>
 
       <h3>Falling Power-Ups</h3>
-      <!-- Optional WebP visual placement:
-      <img src="power-up-capsules.webp" alt="Block Breaker falling power-up capsules for Multi-Ball, Wide Paddle, Slow Ball, and Extra Life" width="800" height="180" loading="lazy">
-      -->
+      <p>For drop chances and which one to catch first, see our <a href="{{ '/blog/block-breaker-power-ups/' | relative_url }}">power-ups guide</a>.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th scope="col">Power-Up</th>
-              <th scope="col">Effect</th>
+              <th scope="col">Capsule</th>
+              <th scope="col">Effect &amp; Duration</th>
               <th scope="col">How to Use It Well</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Multi-Ball</th>
-              <td>Releases extra balls into play at once</td>
-              <td>Keep focus on paddle survival; even one ball trapped above the bricks rips through streaks</td>
+              <th scope="row"><code>M</code> Multi-Ball</th>
+              <td>Adds 2 extra balls (up to 6 active at once)</td>
+              <td>Track only the lowest ball; a ball bouncing above the bricks builds your streak</td>
             </tr>
             <tr>
-              <th scope="row">Wide Paddle</th>
-              <td>Temporarily widens your paddle bar</td>
-              <td>Makes Multi-Ball juggling much safer and softens sharp edge saves</td>
+              <th scope="row"><code>W</code> Wide Paddle</th>
+              <td>Widens paddle to 1.5x normal width for 12 seconds</td>
+              <td>Steadies Multi-Ball saves and widens safe catch angles for falling drops</td>
             </tr>
             <tr>
-              <th scope="row">Slow Ball</th>
-              <td>Temporarily slows ball velocity</td>
-              <td>Best saved for clean corner cleanup when only a few tricky bricks remain</td>
+              <th scope="row"><code>S</code> Slow Ball</th>
+              <td>Slows ball speed to 0.7x for 8 seconds</td>
+              <td>Ideal for clean corner cleanup when only two or three bricks survive</td>
             </tr>
             <tr>
-              <th scope="row">Extra Life</th>
-              <td>Adds one reserve life (up to the max cap, or awards bonus points when full)</td>
-              <td>Grab whenever safe—never dive into a miss on your final ball just to chase it</td>
+              <th scope="row"><code>+</code> Extra Life</th>
+              <td>Adds 1 life (max 5; gives +100 bonus points when already full)</td>
+              <td>Catch it when it is safe, but save your last ball first</td>
             </tr>
             <tr>
-              <th scope="row">Fireball / Piercing</th>
-              <td>Lets the ball plow straight through brick lines without bouncing off (when active in bonus layouts)</td>
-              <td>Aim straight up a thick vertical column for rapid point bursts</td>
+              <th scope="row"><code>F</code> Fireball</th>
+              <td>Pierces straight through breakable bricks for 6 seconds</td>
+              <td>Aim at a thick group of bricks or a row of gray bricks</td>
             </tr>
           </tbody>
         </table>
@@ -724,29 +268,24 @@
 
     <!-- High-Score Tips -->
     <section id="high-score-tips" aria-labelledby="tips-title">
-      <h2 id="tips-title">High-Score Tips That Actually Work</h2>
+      <h2 id="tips-title">High-Score Tips</h2>
       <p>
-        Skip generic advice like "stay focused." Five concrete habits add far more points per run:
+        These five habits help you score more in every round. For the full scoring math, read our <a href="{{ '/blog/block-breaker-high-score-tips/' | relative_url }}">high score guide</a>.
       </p>
-
-      <!-- Optional WebP visual placement:
-      <img src="edge-tunneling-strategy.webp" alt="Opening a side column in Block Breaker to bounce the ball above the brick wall for streak multipliers" width="800" height="450" loading="lazy">
-      -->
-
       <ol>
-        <li><strong>Tunnel a side column early.</strong> Aim near your paddle's edge to punch a vertical gap up the far left or right wall. Once a single column opens from bottom to top, thread the ball straight through it. It will pinball between the ceiling and the top row of bricks automatically—clearing massive sections while stacking uninterrupted streak multipliers.</li>
-        <li><strong>Watch the paddle zone, not every ball in Multi-Ball.</strong> When three or more balls fill the screen, trying to track each one burns out your focus. Pick the lowest ball heading downward toward the floor, anchor your paddle there, and treat high bouncing balls as free bonus hits until they drop into range.</li>
-        <li><strong>Prioritize live balls over falling items.</strong> When a power-up drops on the far left while your only ball plunges down the right, let the power-up vanish. Missing the ball costs a life and cancels active effects anyway. When two drops fall simultaneously and both are reachable, prioritize <strong>Multi-Ball</strong> first—more balls accelerate clearing speed and buy instant mistake insurance.</li>
-        <li><strong>Move early with arrow keys.</strong> Dragging a mouse crosses the board almost instantly; sliding across the full width with keyboard keys takes roughly half a second. Start moving toward the landing spot the moment the ball reflects off the upper bricks, not after it enters the bottom half.</li>
-        <li><strong>Kill wild angles during final cleanup.</strong> Once only two or three isolated bricks survive in the upper corners, stop slapping shots off the far edge of the paddle. Switch to calm mid-paddle contacts so the ball stays predictable instead of skidding across the ceiling in endless near-flat loops.</li>
+        <li><strong>Tunnel a side column early.</strong> Aim off your paddle's edge to punch a vertical gap up the far left or right wall. Once a single column opens from bottom to top, thread the ball straight through it so it bounces between the ceiling and the top row, breaking bricks and building your streak.</li>
+        <li><strong>Watch the paddle zone, not every ball in Multi-Ball.</strong> With three to six balls active, you cannot follow every one. Watch the lowest ball that is coming down, and let the upper balls break bricks until they drop.</li>
+        <li><strong>Prioritize live balls over falling items.</strong> If a capsule drops on one side while your only ball dives down the other, let the capsule go. Losing a life also ends your active power-ups. When two reachable capsules drop together, grab <strong>Multi-Ball</strong> first.</li>
+        <li><strong>Move early with arrow or A/D keys.</strong> A mouse crosses the board almost instantly; moving from edge to edge with the keys takes a little over one second. Start moving toward the landing line the moment the ball reflects off the upper rows.</li>
+        <li><strong>Use gentle angles for the last bricks.</strong> Once two or three isolated bricks remain near the corners, hit the ball nearer the middle of the paddle. It is easier to follow and you waste fewer shots.</li>
       </ol>
     </section>
 
     <!-- Comparison -->
     <section id="comparison" aria-labelledby="comparison-title">
-      <h2 id="comparison-title">Google Block Breaker, Atari Breakout & Browser Versions Compared</h2>
+      <h2 id="comparison-title">Google Block Breaker, Atari Breakout &amp; This Edition</h2>
       <p>
-        Players searching for "Block Breaker" often land on slightly different versions of the same arcade formula. Here is how they relate so you know what you are playing:
+        Players searching for "Block Breaker" encounter several closely related versions of the same arcade formula. Here is how they compare:
       </p>
       <div class="table-wrap">
         <table>
@@ -761,17 +300,17 @@
             <tr>
               <th scope="row">Atari Breakout (1976)</th>
               <td>Classic arcade original</td>
-              <td>Designed as a single-player follow-up to <em>Pong</em>, spawning tabletop brick-breaking cabinets across Japan around 1978. Fixed paddle rules, minimal palette, pure reflex scoring.</td>
+              <td>A one-player game that grew out of <em>Pong</em>, with a wall of bricks in place of the second player.</td>
             </tr>
             <tr>
               <th scope="row">Google Block Breaker</th>
-              <td>Google Search / browser mini-game</td>
-              <td>A streamlined, colorful browser revival tied to Google's Search Easter egg tradition—minimal rules, quick rounds, instant mouse or keyboard play.</td>
+              <td>Google Search mini-game</td>
+              <td>Made by Google and played from Google Search. It is a separate game with its own rules.</td>
             </tr>
             <tr>
-              <th scope="row">This Embedded Edition</th>
-              <td>Third-party hosted browser build</td>
-              <td>Runs directly inside your desktop or mobile browser via an embedded frame with no login or app download, quick fullscreen play, Score/High tracking, and instant restarts.</td>
+              <th scope="row">Block Breaker (This Site)</th>
+              <td>Independent browser game</td>
+              <td>Has 10 layouts, explosive and steel bricks, 5 power-ups, a streak multiplier up to 8x, and a touch bar for phones.</td>
             </tr>
           </tbody>
         </table>
@@ -787,136 +326,66 @@
 
       <article class="faq-item">
         <h3>Is Block Breaker free to play, and do I need to download anything?</h3>
-        <p>Yes. It runs directly inside your web browser at zero cost, with no APK, software installer, browser extension, or account sign-in required. Just load the page and press Play inside the game frame.</p>
+        <p>It is free and runs in this page. You do not need to download anything or create an account.</p>
       </article>
 
       <article class="faq-item">
-        <h3>Is this hosted directly by Google?</h3>
-        <p>No. This site embeds a browser-hosted edition of the game inside the page so you can play immediately alongside controls and strategy tips, independent of Google LLC.</p>
+        <h3>Is this hosted by Google?</h3>
+        <p>No. This is an independent game. It follows the same basic idea as <em>Breakout</em> and Google's Block Breaker, but it is not made by Google.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>Can I use both mouse and keyboard in the same round?</h3>
+        <p>Yes. Both controls stay synced to the same paddle position. Move your mouse to jump quickly across the board, or press arrow/A-D keys anytime to glide smoothly from where the cursor left the paddle.</p>
       </article>
 
       <article class="faq-item">
         <h3>Can I play Block Breaker on a phone or tablet?</h3>
-        <p>Yes. It works in mobile browsers like Chrome and Safari. Use portrait orientation on a smartphone for the cleanest view, and slide your finger left or right to guide the paddle without blocking the ball.</p>
-      </article>
-
-      <article class="faq-item">
-        <h3>Why isn't the keyboard moving the paddle?</h3>
-        <p>Click once inside the game window first so your browser sends arrow-key or A/D inputs to the embedded frame instead of scrolling the page. If it still doesn't load, use the <strong>Open in New Tab</strong> button above the frame.</p>
+        <p>Yes. It works in mobile Chrome, Safari, and other modern browsers. Slide left or right on the game board or inside the dashed steering bar beneath the canvas so your thumb never blocks incoming balls.</p>
       </article>
 
       <article class="faq-item">
         <h3>Can I play without an internet connection?</h3>
-        <p>An active connection is needed to load the embedded game frame initially. Once loaded in an open browser tab, active play runs client-side unless the tab refreshes or closes while offline.</p>
+        <p>Yes, once the page has loaded. Keep the tab open, because you need a connection to load the page again.</p>
       </article>
 
       <article class="faq-item">
-        <h3>Does Block Breaker save my high score and progress?</h3>
-        <p>Your best score (High) saves inside local browser storage tied to the embedded game host (<code>block-breaker-dn7.pages.dev</code>). Clearing browser cookies or site data—or playing in private/incognito mode—resets that local record.</p>
+        <h3>Does Block Breaker save my high score?</h3>
+        <p>Your personal best saves automatically to your browser's local storage on <code>block-breaker.github.io</code>. Clearing browser site data or playing in incognito/private mode resets that saved score.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>How many stages does this version have?</h3>
+        <p>There are 10 handcrafted stage layouts covering standard, reinforced, explosive, and steel barrier patterns. Starting at Stage 11, layouts cycle back from the beginning at higher ball speeds (up to 1.6x base speed).</p>
       </article>
 
       <article class="faq-item">
         <h3>How do I handle indestructible or multi-hit blocks?</h3>
-        <p>Multi-hit bricks need repeated impacts to break, so aim tight medium angles that bounce back off adjacent walls or ceilings into the same spot. Indestructible blocks never break and never block stage completion—skip targeting them directly and angle shots around their edges to reach the breakable bricks tucked behind them.</p>
+        <p>Gray framed multi-hit bricks take two hits to break. Riveted steel barriers never break and do not count toward finishing the stage. Send the ball around them to reach the bricks behind. See the <a href="{{ '/blog/block-breaker-stage-guide/' | relative_url }}">stage guide</a> for where they appear.</p>
       </article>
 
       <article class="faq-item">
-        <h3>What is the best way to survive Multi-Ball without losing rhythm?</h3>
-        <p>Keep your eyes anchored near the bottom third of the playfield and defend against whichever ball will reach the baseline soonest. Don't worry about dropping one extra ball—you lose zero lives until the final active ball falls off screen.</p>
+        <h3>What is the best way to handle Multi-Ball without losing rhythm?</h3>
+        <p>Focus on whichever ball is lowest and heading toward your paddle. Dropping extra balls costs zero lives until the very last active ball falls past the bottom edge.</p>
       </article>
 
       <article class="faq-item">
         <h3>How do you earn a high score fast?</h3>
-        <p>Focus on punching a gap straight up one side edge early in the round. Driving the ball above the main block wall keeps it chaining consecutive bricks without touching your paddle, stacking higher streak multipliers far faster than breaking bricks one hit at a time from underneath.</p>
+        <p>Tunnel straight up an edge column early in the round and trap the ball above the brick wall. Each brick you break without touching the paddle raises the multiplier, up to 8x.</p>
       </article>
 
       <article class="faq-item">
         <h3>What happens when I run out of lives?</h3>
-        <p>The game shows the Game Over overlay along with your current Score and High score. Click <strong>Play again</strong> inside the frame to restart immediately with no cooldown timer or page reload.</p>
+        <p>The Game Over overlay displays your final score, personal best, and stage reached. Press <strong>Play Again</strong>, click <strong>Restart</strong>, or tap <strong>Space</strong> to begin again from Stage 1.</p>
       </article>
     </section>
 
-    <!-- About -->
-    <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About Block Breaker & Arcade Origins</h2>
-      <p>
-        Block-breaking games go back more than half a century. Atari released the original <em>Breakout</em> arcade cabinet in 1976 as a solo evolution of <em>Pong</em>—replacing the opposing player with a dense wall of colorful bricks. Within two years, compact tabletop brick-breaker machines spread quickly across coffee shops and arcades in Japan around 1978, helping lay the groundwork for the golden era of arcade games that followed (including early <em>Space Invaders</em> development).
-      </p>
-      <p>
-        The formula stuck around because it matches short pockets of downtime naturally: one round takes only a few minutes, restarts happen in a single tap, and quick rounds fit neatly into study breaks, work pauses, or commutes without complex menus or story tutorials.
-      </p>
+    <!-- Latest articles -->
+    {% if site.posts.size > 0 %}
+    <section class="plain" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest from the blog</h2>
+      <div class="post-list">{% for post in site.posts limit: 3 %}{% include post-card.html %}{% endfor %}</div>
+      <p><a href="{{ '/blog/' | relative_url }}">See all articles</a></p>
     </section>
-
-    <!-- Privacy & Terms -->
-    <section aria-label="Site policies">
-      <div class="policy-grid">
-        <div id="privacy">
-          <h2>Privacy</h2>
-          <p>
-            This page requires no account creation or personal details to play. The embedded game loads from an external host (<code>block-breaker-dn7.pages.dev</code>), and high scores are stored locally by your browser under that host's site storage unless you clear site data.
-          </p>
-        </div>
-        <div id="terms">
-          <h2>Terms</h2>
-          <p>
-            This single-page site is provided as-is for personal browser play. Embedded game availability depends on its external host, and all referenced third-party game names remain the property of their respective trademark owners.
-          </p>
-        </div>
-      </div>
-    </section>
+    {% endif %}
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p><strong>Block Breaker</strong> — Free single-player browser arcade game playable on desktop and mobile with no download or sign-up.</p>
-      <ul class="footer-links">
-        <li><a href="#play">Play</a></li>
-        <li><a href="#how-to-play">How to Play</a></li>
-        <li><a href="#controls">Controls</a></li>
-        <li><a href="#power-ups">Power-Ups</a></li>
-        <li><a href="#high-score-tips">Tips</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#terms">Terms</a></li>
-      </ul>
-      <p>Independent web game site. <em>Breakout</em> is a trademark of Atari; <em>Google</em> is a trademark of Google LLC.</p>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const container = document.getElementById("game-container");
-      const frame = document.getElementById("gameFrame");
-      const btnFullscreen = document.getElementById("btn-fullscreen");
-      const btnReload = document.getElementById("btn-reload");
-      const gameUrl = "https://block-breaker-dn7.pages.dev/game";
-
-      if (btnFullscreen && container) {
-        btnFullscreen.addEventListener("click", function () {
-          if (!document.fullscreenElement) {
-            if (container.requestFullscreen) {
-              container.requestFullscreen().catch(function () {
-                window.open(gameUrl, "_blank", "noopener,noreferrer");
-              });
-            } else {
-              window.open(gameUrl, "_blank", "noopener,noreferrer");
-            }
-          } else if (document.exitFullscreen) {
-            document.exitFullscreen();
-          }
-        });
-
-        document.addEventListener("fullscreenchange", function () {
-          btnFullscreen.textContent = document.fullscreenElement ? "Exit Fullscreen" : "Fullscreen";
-        });
-      }
-
-      if (btnReload && frame) {
-        btnReload.addEventListener("click", function () {
-          frame.src = gameUrl;
-        });
-      }
-    })();
-  </script>
-</body>
-</html>

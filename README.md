@@ -1,0 +1,35 @@
+# Block Breaker website
+
+Live site: https://block-breaker.github.io/
+
+## Write a new article
+
+1. **[Click here to open a new article](https://github.com/block-breaker/block-breaker.github.io/new/main?filename=_posts/2027-01-01-my-article-name.md&value=---%0Atitle%3A%20%22Write%20your%20article%20title%20here%22%0Adescription%3A%20%22One%20or%20two%20sentences%20about%20the%20article.%22%0Aimage%3A%20%22%22%0A---%0A%0AWrite%20your%20first%20paragraph%20here.%0A%0A%23%23%20First%20heading%0A%0AWrite%20your%20text%20here.%20Leave%20one%20empty%20line%20between%20paragraphs.%0A%0A-%20First%20point%0A-%20Second%20point%0A%0A%23%23%20Second%20heading%0A%0AUse%20%2A%2Atwo%20stars%2A%2A%20for%20bold%20words.%20A%20link%20looks%20like%20this%3A%20%5Bplay%20the%20game%5D%28/%29%0A)**. You must be signed in to GitHub.
+2. Change the file name at the top. Keep this pattern: `2027-01-01-my-article-name.md`
+   (year-month-day, then the name, with small letters and dashes and no spaces).
+3. Change the title and description. Keep the quote marks around them.
+4. Write your article below the second `---` line.
+5. Click **Commit changes**.
+
+After about one minute the article is on the Blog page, the home page and the sitemap.
+Its address comes from the file name: `/blog/my-article-name/`
+
+If your title contains a quote mark ("), use a single one (') instead.
+
+## Add a picture
+
+1. Open the `assets/images` folder and click **Add file > Upload files**.
+2. In your article write: `![Describe the picture](/assets/images/my-picture.png)`
+3. To show it at the top of the article and when shared, write in the top part: `image: "/assets/images/my-picture.png"`
+
+## Edit or delete an article
+
+Open the `_posts` folder, click the article, then use the pencil icon to edit it or the three-dot menu to delete it.
+
+## Show your email on the Contact page
+
+Open `_config.yml` and write your email between the quotes in `contact_email: ""`.
+
+## Before you add ads or analytics
+
+Update `privacy-policy.md` first. It currently says the site has no ads and no analytics.

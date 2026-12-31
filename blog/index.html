@@ -1,0 +1,16 @@
+---
+layout: default
+title: "Block Breaker Blog: Guides, Tips and Stage Maps"
+seo_title: "Block Breaker Blog | Guides, Tips & Stage Maps"
+description: "Read Block Breaker guides: how to score higher, what each power-up does, and maps of all 10 stages."
+---
+<main id="main" class="container">
+  <header class="page-head">
+    <h1>Block Breaker Blog</h1>
+    <p class="lead">Guides, tips and stage maps for the game.</p>
+  </header>
+  <div class="post-list">
+    {% for post in site.posts %}{% include post-card.html %}{% endfor %}
+  </div>
+  {% if site.posts.size == 0 %}<p>No articles yet.</p>{% endif %}
+</main>
