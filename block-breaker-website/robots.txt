@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://block-breaker.github.io/sitemap.xml
